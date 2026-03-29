@@ -1,8 +1,6 @@
 import re
 import string
 import numpy as np
-import nltk
-nltk.download('stopwords')
 
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
@@ -71,23 +69,3 @@ def build_freqs(tweets, ys):
                 freqs[pair] = 1
 
     return freqs
-
-if __name__ == "__main__":
-    # sample tweets
-    tweets = [
-        "I love AI and machine learning! 😊",
-        "This is a bad product, I hate it 😡"
-    ]
-
-    # labels (1 = positive, 0 = negative)
-    ys = np.array([1, 0])
-
-    print("Processed Tweet 1:")
-    print(process_tweet(tweets[0]))
-
-    print("\nProcessed Tweet 2:")
-    print(process_tweet(tweets[1]))
-
-    print("\nFrequencies Dictionary:")
-    freqs = build_freqs(tweets, ys)
-    print(freqs)
